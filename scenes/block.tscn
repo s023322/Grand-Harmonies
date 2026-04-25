@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://7eoecylq2h1p"]
+
+[ext_resource type="Script" uid="uid://cuf4hrqym8w4b" path="res://scripts/block.gd" id="1_cgrg5"]
+[ext_resource type="PackedScene" uid="uid://cfj28l58ut6av" path="res://models/Dot.blend" id="2_cgrg5"]
+[ext_resource type="Material" uid="uid://g6uganb6jva3" path="res://materials/dot.tres" id="3_4kun4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4kun4"]
+radius = 0.1
+height = 0.4
+
+[sub_resource type="QuadMesh" id="QuadMesh_cgrg5"]
+material = ExtResource("3_4kun4")
+size = Vector2(0.1, 0.1)
+
+[sub_resource type="Curve" id="Curve_cgrg5"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.9729025, 0.0, 0, 0]
+point_count = 2
+
+[node name="Block" type="Node3D" unique_id=1997587241 node_paths=PackedStringArray("particles")]
+script = ExtResource("1_cgrg5")
+particles = NodePath("CPU Particles")
+
+[node name="Arrow" parent="." unique_id=1210645723 instance=ExtResource("2_cgrg5")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1139849744]
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1021532285]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_4kun4")
+
+[node name="CPU Particles" type="CPUParticles3D" parent="." unique_id=1084541616]
+emitting = false
+lifetime = 0.25
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 30
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("QuadMesh_cgrg5")
+particle_flag_disable_z = true
+gravity = Vector3(0, -1, 0)
+initial_velocity_min = -4.0
+initial_velocity_max = 4.0
+orbit_velocity_min = 0.0
+orbit_velocity_max = 0.0
+orbit_velocity_curve = null
+angle_min = -44.99999
+angle_max = 45.00001
+scale_amount_curve = SubResource("Curve_cgrg5")
+
+[connection signal="area_entered" from="Area3D" to="." method="on_hit"]

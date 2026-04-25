@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://bay7j7fpnlwic"]
+
+[ext_resource type="Script" uid="uid://cft02xoyusiv8" path="res://scripts/player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://btknduttnmoxf" path="res://addons/godot-xr-tools/misc/vr_common_shader_cache.tscn" id="2_onrkg"]
+[ext_resource type="Material" uid="uid://clblycursfor8" path="res://materials/hand.tres" id="3_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://6ymui6syd0ca" path="res://materials/hand.png" id="3_tuyoq"]
+[ext_resource type="PackedScene" uid="uid://bff56ag0de227" path="res://models/Baton.blend" id="4_dqkch"]
+[ext_resource type="Sky" uid="uid://bwi2kgpgv8w55" path="res://materials/entrance.tres" id="5_qlg0r"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qlg0r"]
+radius = 0.05
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dqkch"]
+height = 2.506836
+
+[sub_resource type="Environment" id="Environment_dqkch"]
+background_mode = 2
+background_color = Color(0.036318168, 0.04881186, 0.15245736, 1)
+sky = ExtResource("5_qlg0r")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 0.90588236, 1)
+ambient_light_energy = 0.25
+tonemap_mode = 3
+tonemap_exposure = 0.9
+
+[node name="Player" type="Node3D" unique_id=779841568 node_paths=PackedStringArray("baton_places", "baton", "baton_text", "env", "fade_sprite")]
+script = ExtResource("1_4flbx")
+baton_places = [NodePath("XROrigin3D/RightXRNode3D/RightBatonPlace"), NodePath("XROrigin3D/LeftXRNode3D/LeftBatonPlace")]
+baton = NodePath("Baton")
+baton_text = NodePath("XROrigin3D/XRCamera3D/Label3D")
+env = NodePath("WorldEnvironment")
+fade_sprite = NodePath("XROrigin3D/XRCamera3D/Sprite3D")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1690316988]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=1486839777]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="VRCommonShaderCache" parent="XROrigin3D/XRCamera3D" unique_id=1882909353 instance=ExtResource("2_onrkg")]
+
+[node name="Sprite3D" type="Sprite3D" parent="XROrigin3D/XRCamera3D" unique_id=1178637288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.06)
+modulate = Color(0, 0, 0, 1)
+texture = ExtResource("3_tuyoq")
+
+[node name="Label3D" type="Label3D" parent="XROrigin3D/XRCamera3D" unique_id=2017047039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+text = "Pick up the baton by pinching
+your index finger and thumb
+and hit the notes with it"
+
+[node name="LeftXRNode3D" type="XRNode3D" parent="XROrigin3D" unique_id=1404572818]
+tracker = &"/user/hand_tracker/left"
+show_when_tracked = true
+
+[node name="OpenXRFbHandTrackingMesh" type="OpenXRFbHandTrackingMesh" parent="XROrigin3D/LeftXRNode3D" unique_id=1941437541]
+material = ExtResource("3_qhqgy")
+
+[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/LeftXRNode3D/OpenXRFbHandTrackingMesh" unique_id=724144202]
+
+[node name="LeftBatonPlace" type="Node3D" parent="XROrigin3D/LeftXRNode3D" unique_id=568045050]
+transform = Transform3D(0.03535534, -0.03535534, 0, 0.03535534, 0.03535534, 0, 0, 0, 0.05, 0.005, 0.028, 0.052)
+
+[node name="Area3D" type="Area3D" parent="XROrigin3D/LeftXRNode3D" unique_id=577647993]
+collision_layer = 3
+collision_mask = 3
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/LeftXRNode3D/Area3D" unique_id=1262727897]
+shape = SubResource("SphereShape3D_qlg0r")
+
+[node name="RightXRNode3D" type="XRNode3D" parent="XROrigin3D" unique_id=1361895796]
+tracker = &"/user/hand_tracker/right"
+show_when_tracked = true
+
+[node name="OpenXRFbHandTrackingMesh" type="OpenXRFbHandTrackingMesh" parent="XROrigin3D/RightXRNode3D" unique_id=605193751]
+hand = 1
+material = ExtResource("3_qhqgy")
+bones/0/name = "RightPalm"
+bones/1/name = "RightHand"
+bones/2/name = "RightThumbMetacarpal"
+bones/3/name = "RightThumbProximal"
+bones/4/name = "RightThumbDistal"
+bones/5/name = "RightThumbTip"
+bones/6/name = "RightIndexMetacarpal"
+bones/7/name = "RightIndexProximal"
+bones/8/name = "RightIndexIntermediate"
+bones/9/name = "RightIndexDistal"
+bones/10/name = "RightIndexTip"
+bones/11/name = "RightMiddleMetacarpal"
+bones/12/name = "RightMiddleProximal"
+bones/13/name = "RightMiddleIntermediate"
+bones/14/name = "RightMiddleDistal"
+bones/15/name = "RightMiddleTip"
+bones/16/name = "RightRingMetacarpal"
+bones/17/name = "RightRingProximal"
+bones/18/name = "RightRingIntermediate"
+bones/19/name = "RightRingDistal"
+bones/20/name = "RightRingTip"
+bones/21/name = "RightLittleMetacarpal"
+bones/22/name = "RightLittleProximal"
+bones/23/name = "RightLittleIntermediate"
+bones/24/name = "RightLittleDistal"
+bones/25/name = "RightLittleTip"
+
+[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/RightXRNode3D/OpenXRFbHandTrackingMesh" unique_id=1213223477]
+hand_tracker = &"/user/hand_tracker/right"
+
+[node name="RightBatonPlace" type="Node3D" parent="XROrigin3D/RightXRNode3D" unique_id=1336262913]
+transform = Transform3D(0.03535534, 0.03535534, 0, -0.03535534, 0.03535534, 0, 0, 0, 0.05, 0.005, 0.028, 0.052)
+
+[node name="Area3D" type="Area3D" parent="XROrigin3D/RightXRNode3D" unique_id=1902076758]
+collision_layer = 3
+collision_mask = 3
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/RightXRNode3D/Area3D" unique_id=537727690]
+shape = SubResource("SphereShape3D_qlg0r")
+
+[node name="LeftXRController3D" type="XRController3D" parent="XROrigin3D" unique_id=1941656008]
+tracker = &"/user/fbhandaim/left"
+
+[node name="RightXRController3D" type="XRController3D" parent="XROrigin3D" unique_id=1289603091]
+tracker = &"/user/fbhandaim/right"
+
+[node name="Baton" parent="." unique_id=2037764165 instance=ExtResource("4_dqkch")]
+transform = Transform3D(0.03535534, -0.03535534, 0, 0.03535534, 0.03535534, 0, 0, 0, 0.050000004, 0.0054700747, 0.028494842, 0.052356996)
+
+[node name="Area3D" type="Area3D" parent="Baton" unique_id=2065511560]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Baton/Area3D" unique_id=958446838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4703484e-07, 4.9843764, 0)
+shape = SubResource("CapsuleShape3D_dqkch")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=469438660]
+environment = SubResource("Environment_dqkch")
+
+[connection signal="button_pressed" from="XROrigin3D/LeftXRController3D" to="." method="on_left_button_pressed"]
+[connection signal="button_released" from="XROrigin3D/LeftXRController3D" to="." method="on_left_button_released"]
+[connection signal="button_pressed" from="XROrigin3D/RightXRController3D" to="." method="on_right_button_pressed"]
+[connection signal="button_released" from="XROrigin3D/RightXRController3D" to="." method="on_right_button_released"]

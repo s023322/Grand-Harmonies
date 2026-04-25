@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://cg4f2i66kwwr"]
+
+[ext_resource type="Script" uid="uid://i7jcpnew03h0" path="res://scenes/education.gd" id="1_80ho4"]
+[ext_resource type="PackedScene" uid="uid://bay7j7fpnlwic" path="res://scenes/player.tscn" id="2_0n3ki"]
+[ext_resource type="PackedScene" uid="uid://8gv5mh21np43" path="res://scenes/jazz_game.tscn" id="2_tpfxc"]
+[ext_resource type="PackedScene" uid="uid://clc5dre31iskm" path="res://addons/godot-xr-tools/xr/start_xr.tscn" id="3_7nkuj"]
+[ext_resource type="AudioStream" uid="uid://cfp3gsdawthet" path="res://audio/Jazz-VR.mp3" id="4_0n3ki"]
+[ext_resource type="Texture2D" uid="uid://ddebe0mxqxqtb" path="res://materials/Duke_Ellington_-_publicity.jpg" id="5_prgqx"]
+[ext_resource type="Texture2D" uid="uid://c4y60fpg7ywa2" path="res://materials/Louis_Armstrong_in_Color_(restored).jpg" id="6_prgqx"]
+[ext_resource type="PackedScene" uid="uid://dx7bheaeisigy" path="res://models/Jazz Room.blend" id="7_80ho4"]
+[ext_resource type="AudioStream" uid="uid://cux2dni2y77xm" path="res://audio/jazz.ogg" id="9_mm03u"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tpfxc"]
+albedo_texture = ExtResource("6_prgqx")
+
+[sub_resource type="QuadMesh" id="QuadMesh_mm03u"]
+material = SubResource("StandardMaterial3D_tpfxc")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mm03u"]
+albedo_texture = ExtResource("5_prgqx")
+
+[sub_resource type="QuadMesh" id="QuadMesh_5vg1x"]
+material = SubResource("StandardMaterial3D_mm03u")
+
+[node name="Jazz Education" type="Node3D" unique_id=509800684 node_paths=PackedStringArray("speech", "photos", "player")]
+script = ExtResource("1_80ho4")
+speech = NodePath("AudioStreamPlayer3D")
+photos = [NodePath("Node3D/Armstrong"), NodePath("Node3D/Ellington")]
+timing = PackedFloat32Array(13.92, 19.92)
+next_scene = ExtResource("2_tpfxc")
+next_scene_time = 0.5
+player = NodePath("Player")
+
+[node name="Player" parent="." unique_id=2139821810 instance=ExtResource("2_0n3ki")]
+transform = Transform3D(0.7071067, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, 0.7071067, 0, 1.5, 0)
+
+[node name="Baton" parent="Player" index="1" unique_id=2037764165]
+visible = false
+
+[node name="StartXR" parent="." unique_id=1963816482 instance=ExtResource("3_7nkuj")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1148937026]
+transform = Transform3D(0.88415337, -0.43724442, 0.16459152, -0.29880142, -0.25839397, 0.9186676, -0.35915285, -0.861423, -0.35910913, 0, 0, 0)
+light_energy = 0.1
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=91311941]
+stream = ExtResource("4_0n3ki")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1446250512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, -4)
+
+[node name="Node3D" type="Node3D" parent="." unique_id=72699767]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.7470776, 1.4195957, 0.8532425)
+
+[node name="Armstrong" type="MeshInstance3D" parent="Node3D" unique_id=1039053827]
+transform = Transform3D(6.3639617, 0, -0.7071068, 0, 12, 0, 6.3639617, 0, 0.7071068, 38, 4, -44.5)
+mesh = SubResource("QuadMesh_mm03u")
+
+[node name="Ellington" type="MeshInstance3D" parent="Node3D" unique_id=340548224]
+transform = Transform3D(6.3639617, 0, -0.7071068, 0, 12, 0, 6.3639617, 0, 0.7071068, 44.5, 4, -38)
+mesh = SubResource("QuadMesh_5vg1x")
+
+[node name="Jazz Room" parent="." unique_id=1774546061 instance=ExtResource("7_80ho4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -1.1)
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1215853904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2, 2)
+light_energy = 0.25
+
+[node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="." unique_id=951004188]
+stream = ExtResource("9_mm03u")
+volume_db = -15.0
+
+[editable path="Player"]

@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://diy5fqa44dg1h"]
+
+[ext_resource type="Script" uid="uid://i7jcpnew03h0" path="res://scenes/education.gd" id="1_0auqf"]
+[ext_resource type="PackedScene" uid="uid://bay7j7fpnlwic" path="res://scenes/player.tscn" id="1_ots34"]
+[ext_resource type="PackedScene" uid="uid://clc5dre31iskm" path="res://addons/godot-xr-tools/xr/start_xr.tscn" id="2_u80x2"]
+[ext_resource type="PackedScene" uid="uid://brww3xhqsipjq" path="res://scenes/classical_education.tscn" id="2_y16t7"]
+[ext_resource type="AudioStream" uid="uid://bicqsc7qgt58d" path="res://audio/Goodbye - vr.mp3" id="3_4ge6i"]
+[ext_resource type="AudioStream" uid="uid://b3oxbn3r42evp" path="res://audio/Greetings-VR.mp3" id="4_0auqf"]
+[ext_resource type="PackedScene" uid="uid://deq03wbtjyuju" path="res://models/Entrance.blend" id="4_kdmts"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8itgj"]
+radius = 0.2
+height = 0.65
+
+[node name="Start" type="Node3D" unique_id=1305323573 node_paths=PackedStringArray("speech", "player", "text")]
+script = ExtResource("1_0auqf")
+speech = NodePath("AudioStreamPlayer3D")
+next_scene = ExtResource("2_y16t7")
+next_scene_time = 2.5
+player = NodePath("Player")
+ending = ExtResource("3_4ge6i")
+starting_level = true
+text = NodePath("Label3D")
+
+[node name="Player" parent="." unique_id=1524986015 instance=ExtResource("1_ots34")]
+transform = Transform3D(-4.371138e-08, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -4.371138e-08, -1, 1.5, 0)
+skybox = true
+
+[node name="StartXR" parent="." unique_id=1015318716 instance=ExtResource("2_u80x2")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=268255376]
+transform = Transform3D(0.41018978, 0.8344092, 0.368111, -0.29880142, -0.258394, 0.9186676, 0.8616623, -0.48682016, 0.1433321, 2.6564846, 0, 0)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1698928584]
+stream = ExtResource("4_0auqf")
+
+[node name="Entrance" parent="." unique_id=1790007360 instance=ExtResource("4_kdmts")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, -3.25, 0)
+
+[node name="Area3D" type="Area3D" parent="Entrance/Plane_001" parent_id_path=PackedInt32Array(1790007360, 148530777) index="0" unique_id=1211325395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.3, 0, -10.875)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entrance/Plane_001/Area3D" unique_id=1723636785]
+shape = SubResource("CapsuleShape3D_8itgj")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1894136302]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5, 1.1, 0)
+text = "Thank You!
+Team 2082-901
+PA TSA States
+Score: 10000"
+
+[connection signal="area_entered" from="Entrance/Plane_001/Area3D" to="." method="fade_out"]
+
+[editable path="Player"]
+[editable path="Entrance"]
